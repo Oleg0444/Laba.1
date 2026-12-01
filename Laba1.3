@@ -1,0 +1,19 @@
+public class Task3 {
+    public static void main(String[] args) {
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
+        System.out.print("Введите длину ребра додекаэдра: ");
+        double a = scanner.nextDouble();
+
+        if (a <= 0) {
+            System.out.println("Ошибка: длина ребра должна быть положительной.");
+            scanner.close();
+            return;
+        }
+
+        // Формула объёма правильного додекаэдра: V = (15 + 7*sqrt(5)) / 4 * a^3
+        double volume = (15.0 + 7.0 * Math.sqrt(5.0)) / 4.0 * Math.pow(a, 3);
+
+        System.out.printf("Объём додекаэдра: %.4f%n", volume);
+        scanner.close();
+    }
+}
