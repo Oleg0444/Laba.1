@@ -1,0 +1,38 @@
+public class Task2 {
+    public static void main(String[] args) {
+        /*
+         * Обоснование границ числовых типов.
+         *
+         * В Java размеры типов зафиксированы стандартом и одинаковы
+         * на любой платформе: byte - 8 бит, short - 16, int - 32, long - 64.
+         * Целые типы хранятся в двоичном дополнительном коде (two's complement):
+         * из n бит один уходит под знак, остальные n-1 - под значение.
+         * Отсюда диапазон [-2^(n-1), 2^(n-1) - 1]:
+         *   byte:  [-2^7,  2^7-1]  = [-128, 127]
+         *   short: [-2^15, 2^15-1] = [-32768, 32767]
+         *   int:   [-2^31, 2^31-1] = [-2147483648, 2147483647]
+         *   long:  [-2^63, 2^63-1] = [-9223372036854775808, 9223372036854775807]
+         *
+         * Вещественные типы реализованы по стандарту IEEE 754:
+         *   float  - 32 бита (1 бит знака + 8 бит порядка + 23 бита мантиссы),
+         *   double - 64 бита (1 + 11 + 52).
+         * Порядок задаёт диапазон значений, мантисса - точность
+         * (~7 значащих цифр у float, ~15-16 у double). Поэтому минимум
+         * по модулю сильно меньше максимума, а точность конечна.
+         */
+        System.out.println("Целые типы:");
+        System.out.println("  byte:  [" + Byte.MIN_VALUE + ", " + Byte.MAX_VALUE + "]");
+        System.out.println("  short: [" + Short.MIN_VALUE + ", " + Short.MAX_VALUE + "]");
+        System.out.println("  int:   [" + Integer.MIN_VALUE + ", " + Integer.MAX_VALUE + "]");
+        System.out.println("  long:  [" + Long.MIN_VALUE + ", " + Long.MAX_VALUE + "]");
+
+        System.out.println();
+        System.out.println("Вещественные типы:");
+        System.out.println("  float:  мин. положительное = " + Float.MIN_VALUE);
+        System.out.println("          максимальное       = " + Float.MAX_VALUE);
+        System.out.println("          точность (eps)     = " + Math.ulp(1.0f));
+        System.out.println("  double: мин. положительное = " + Double.MIN_VALUE);
+        System.out.println("          максимальное       = " + Double.MAX_VALUE);
+        System.out.println("          точность (eps)     = " + Math.ulp(1.0));
+    }
+}
